@@ -1,4 +1,4 @@
-FROM node:24-alpine
+FROM node:26-alpine
 
 LABEL maintainer="PRX <sysadmin@prx.org>"
 LABEL org.prx.spire.publish.s3="LAMBDA_ZIP"
@@ -9,6 +9,7 @@ RUN apk add zip
 
 RUN mkdir --parents /.prxci
 
+RUN apk add --no-cache yarn
 ADD package.json ./
 ADD yarn.lock ./
 RUN yarn install --production=true
